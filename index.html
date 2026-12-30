@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7ff">
+  <meta name="description" content="Challenge yourself with Quizza and track your programming knowledge.">
+  <title>Quizza — Test Your Knowledge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" id="brand-home" aria-label="Quizza home">
+        <span class="brand-mark" aria-hidden="true">Q</span>
+        <span>quizza<span class="brand-period">.</span></span>
+      </a>
+      <div class="header-actions">
+        <a class="admin-link" href="/admin">Admin dashboard <span aria-hidden="true">↗</span></a>
+        <div class="topbar-note"><span class="status-dot"></span> Your personal learning space</div>
+      </div>
+    </header>
+
+    <main>
+      <section class="view login-view" id="login-view" aria-labelledby="welcome-heading">
+        <div class="login-layout">
+          <div class="welcome-copy">
+            <div class="eyebrow"><span aria-hidden="true">✦</span> LEARN. PLAY. GROW.</div>
+            <h1 id="welcome-heading">Welcome to<br><span>Quizza!</span></h1>
+            <p class="welcome-tagline">Your Knowledge, Your Challenge!</p>
+            <p class="welcome-description">A little curiosity goes a long way. Pick a topic, take the challenge, and see how far your knowledge takes you.</p>
+            <div class="welcome-points">
+              <span><span class="point-icon">✓</span> 10 thoughtfully-picked questions</span>
+              <span><span class="point-icon">✓</span> Instant, detailed feedback</span>
+              <span><span class="point-icon">✓</span> Your progress, your pace</span>
+            </div>
+          </div>
+
+          <form class="card login-card" id="start-form" novalidate>
+            <div class="card-icon" aria-hidden="true">✦</div>
+            <h2>Let's get started</h2>
+            <p class="card-intro">Tell us a little about yourself and choose your challenge.</p>
+            <label for="username">Your name</label>
+            <input id="username" name="username" type="text" maxlength="40" autocomplete="given-name" placeholder="e.g. Alex" required>
+            <label for="domain">Choose a quiz domain</label>
+            <div class="select-wrap">
+              <select id="domain" name="domain" required>
+                <option value="">Select a topic</option>
+                <option value="Python">Python</option>
+                <option value="Java">Java</option>
+                <option value="HTML &amp; CSS">HTML &amp; CSS</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="SQL">SQL</option>
+              </select>
+              <span aria-hidden="true">⌄</span>
+            </div>
+            <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
+            <button class="button button-primary button-wide" type="submit">Start my quiz <span aria-hidden="true">→</span></button>
+            <p class="privacy-note"><span aria-hidden="true">🔒</span> No account needed. Answers are used only to calculate your results.</p>
+          </form>
+        </div>
+        <div class="login-footer">Test Your Knowledge. Track Your Progress. Celebrate Your Success!</div>
+      </section>
+
+      <section class="view quiz-view hidden" id="quiz-view" aria-labelledby="quiz-heading">
+        <div class="quiz-header">
+          <div>
+            <button class="text-button back-button" type="button" id="quiz-home-button"><span aria-hidden="true">←</span> Back to setup</button>
+            <div class="eyebrow quiz-eyebrow">YOUR QUIZ IS READY</div>
+            <h1 id="quiz-heading">Let's make it <span>count.</span></h1>
+            <p class="quiz-greeting">Good luck, <strong id="quiz-username"></strong>! Take your time and trust what you know.</p>
+          </div>
+          <div class="quiz-domain-badge"><span aria-hidden="true">✦</span><span id="quiz-domain"></span></div>
+        </div>
+
+        <div class="quiz-progress card">
+          <div class="progress-labels">
+            <span id="question-count">Question 1 of 10</span>
+            <span id="answered-count">0 answered</span>
+          </div>
+          <div class="progress-track" role="progressbar" id="question-progress" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1">
+            <div class="progress-fill" id="question-progress-fill"></div>
+          </div>
+        </div>
+
+        <article class="card question-card" aria-live="polite">
+          <div class="question-meta">
+            <span class="section-pill" id="section-pill">SECTION A · MULTIPLE CHOICE</span>
+            <span class="question-number" id="question-number">01 / 10</span>
+          </div>
+          <h2 id="question-text"></h2>
+          <p class="question-hint" id="question-hint">Choose one answer to continue.</p>
+          <div class="options-list" id="options-list" role="radiogroup" aria-labelledby="question-text"></div>
+        </article>
+
+        <div class="quiz-controls">
+          <button class="button button-secondary" type="button" id="previous-button"><span aria-hidden="true">←</span> Previous</button>
+          <div class="control-right">
+            <button class="button button-secondary" type="button" id="next-button">Next question <span aria-hidden="true">→</span></button>
+            <button class="button button-primary hidden" type="button" id="submit-button">Submit quiz <span aria-hidden="true">✓</span></button>
+          </div>
+        </div>
+        <p class="submit-note hidden" id="submit-note">You can submit even if you haven't answered every question.</p>
+      </section>
+
+      <section class="view results-view hidden" id="results-view" aria-labelledby="results-heading">
+        <div class="results-heading">
+          <div class="eyebrow">YOUR QUIZ SUMMARY</div>
+          <h1 id="results-heading">Look what you <span>achieved.</span></h1>
+          <p>Every quiz is a chance to learn something new. Here's how you did, <strong id="results-username"></strong>.</p>
+        </div>
+
+        <div class="result-identity card">
+          <div class="avatar" id="result-avatar" aria-hidden="true">Q</div>
+          <div class="identity-copy">
+            <span class="identity-label">QUIZ COMPLETED</span>
+            <strong id="result-name"></strong>
+            <span id="result-domain"></span>
+          </div>
+          <span class="completion-badge"><span aria-hidden="true">✓</span> Completed</span>
+        </div>
+
+        <div class="stats-grid" aria-label="Quiz statistics">
+          <article class="stat-card card"><span class="stat-icon stat-blue" aria-hidden="true">▤</span><span class="stat-label">Total questions</span><strong id="stat-total">10</strong></article>
+          <article class="stat-card card"><span class="stat-icon stat-purple" aria-hidden="true">✎</span><span class="stat-label">Answered</span><strong id="stat-answered">0</strong></article>
+          <article class="stat-card card"><span class="stat-icon stat-grey" aria-hidden="true">○</span><span class="stat-label">Unanswered</span><strong id="stat-unanswered">0</strong></article>
+          <article class="stat-card card"><span class="stat-icon stat-green" aria-hidden="true">✓</span><span class="stat-label">Correct</span><strong id="stat-correct">0</strong></article>
+          <article class="stat-card card"><span class="stat-icon stat-red" aria-hidden="true">×</span><span class="stat-label">Wrong</span><strong id="stat-wrong">0</strong></article>
+        </div>
+
+        <div class="score-card card">
+          <div class="score-copy">
+            <div class="eyebrow">YOUR FINAL SCORE</div>
+            <h2><span id="final-score">0</span><span class="score-denominator"> / 10</span></h2>
+            <p>You answered <strong id="score-percent">0%</strong> of the quiz correctly.</p>
+            <div class="score-track" role="progressbar" id="score-progress" aria-label="Final score percentage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="score-fill" id="score-progress-fill"></div>
+            </div>
+            <div class="appreciation" id="appreciation" aria-live="polite">
+              <span class="appreciation-icon" id="appreciation-icon" aria-hidden="true"></span>
+              <div><strong id="appreciation-title"></strong><p id="appreciation-message"></p></div>
+            </div>
+          </div>
+          <div class="score-ring" id="score-ring" role="img" aria-label="Score 0 percent">
+            <div class="score-ring-inner"><strong id="ring-percent">0%</strong><span>score</span></div>
+          </div>
+        </div>
+
+        <section class="review-section" aria-labelledby="review-heading">
+          <div class="review-heading">
+            <div><div class="eyebrow">LEARN FROM EVERY ANSWER</div><h2 id="review-heading">Answer review</h2></div>
+            <span class="review-count" id="review-count">10 questions</span>
+          </div>
+          <div class="review-list" id="review-list"></div>
+        </section>
+
+        <div class="dashboard-actions">
+          <button class="button button-primary" type="button" id="retake-button">↻ Retake quiz</button>
+          <button class="button button-secondary" type="button" id="change-domain-button">Choose another domain</button>
+          <button class="button button-quiet" type="button" id="return-home-button">Return to home</button>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">Made for curious minds <span aria-hidden="true">✦</span> Quizza</footer>
+  </div>
+</body>
+</html>

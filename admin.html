@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7ff">
+  <title>Quizza Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <div class="app-shell admin-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Quizza home">
+        <span class="brand-mark" aria-hidden="true">Q</span>
+        <span>quizza<span class="brand-period">.</span></span>
+      </a>
+      <div class="header-actions">
+        <a class="admin-link" href="/">Participant quiz <span aria-hidden="true">↗</span></a>
+        <button class="text-button hidden" id="admin-logout" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="admin-login-view" id="admin-login-view">
+        <form class="card admin-login-card" id="admin-login-form">
+          <div class="card-icon" aria-hidden="true">⌘</div>
+          <div class="eyebrow">QUIZZA ADMINISTRATION</div>
+          <h1>Welcome back.</h1>
+          <p class="card-intro">Sign in to manage your question bank and quiz domains.</p>
+          <label for="admin-username">Admin username</label>
+          <input id="admin-username" name="username" autocomplete="username" required>
+          <label for="admin-password">Password</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+          <p class="admin-message" id="admin-login-message" role="alert"></p>
+          <button class="button button-primary button-wide" type="submit">Sign in <span aria-hidden="true">→</span></button>
+          <p class="privacy-note">Admin credentials are configured on the server.</p>
+        </form>
+      </section>
+
+      <section class="admin-dashboard hidden" id="admin-dashboard">
+        <div class="admin-heading">
+          <div>
+            <div class="eyebrow">CONTENT CONTROL CENTER</div>
+            <h1>Question bank <span>studio.</span></h1>
+            <p>Upload, generate, review, and manage the questions that power Quizza.</p>
+          </div>
+          <button class="button button-primary" id="add-question-button" type="button">＋ Add a question</button>
+        </div>
+
+        <div class="admin-stats-grid">
+          <article class="card admin-stat"><span class="stat-icon stat-purple" aria-hidden="true">▤</span><span class="stat-label">Total questions</span><strong id="admin-total-questions">—</strong></article>
+          <article class="card admin-stat"><span class="stat-icon stat-blue" aria-hidden="true">◈</span><span class="stat-label">Domains</span><strong id="admin-total-domains">—</strong></article>
+          <article class="card admin-stat"><span class="stat-icon stat-green" aria-hidden="true">⇧</span><span class="stat-label">Files processed</span><strong id="admin-upload-count">—</strong></article>
+        </div>
+
+        <section class="admin-section" aria-labelledby="upload-heading">
+          <div class="admin-section-heading">
+            <div><div class="eyebrow">BUILD YOUR QUESTION BANK</div><h2 id="upload-heading">Bring your content</h2></div>
+            <span class="admin-section-note">Preview and review before saving</span>
+          </div>
+          <div class="admin-tools-grid">
+            <article class="card admin-tool-card">
+              <div class="tool-heading"><span class="tool-icon tool-import" aria-hidden="true">⇧</span><div><h3>Import a question bank</h3><p>Upload CSV, Excel, or JSON question data.</p></div></div>
+              <label class="drop-zone" id="import-drop-zone" for="import-file">
+                <span class="drop-icon" aria-hidden="true">↑</span>
+                <strong>Drop a file here or <span>browse files</span></strong>
+                <small>CSV, XLSX, JSON · up to 10 MB</small>
+                <input id="import-file" type="file" accept=".csv,.xlsx,.json">
+              </label>
+              <p class="file-selection" id="import-file-name">No file selected</p>
+              <button class="button button-secondary button-wide" id="preview-import-button" type="button">Preview question bank</button>
+              <div class="tool-status" id="import-status" role="status" aria-live="polite"></div>
+            </article>
+
+            <article class="card admin-tool-card">
+              <div class="tool-heading"><span class="tool-icon tool-ai" aria-hidden="true">✦</span><div><h3>Generate from study material</h3><p>Use a configured AI service to draft document-grounded questions. Material text is sent to that provider.</p></div></div>
+              <form id="generation-form">
+                <label for="generation-domain">Domain</label>
+                <select id="generation-domain" required></select>
+                <div class="field-pair">
+                  <div><label for="mcq-count">MCQ count</label><input id="mcq-count" type="number" min="0" max="20" value="5" required></div>
+                  <div><label for="true-false-count">True/False count</label><input id="true-false-count" type="number" min="0" max="20" value="5" required></div>
+                </div>
+                <label for="generation-difficulty">Difficulty</label>
+                <select id="generation-difficulty">
+                  <option value="beginner">Beginner</option>
+                  <option value="intermediate">Intermediate</option>
+                  <option value="advanced">Advanced</option>
+                </select>
+                <label class="material-file-label" for="material-file">Study material <span>PDF, DOCX, TXT · up to 10 MB</span></label>
+                <input id="material-file" type="file" accept=".pdf,.docx,.txt" required>
+                <button class="button button-primary button-wide" id="generate-button" type="submit">✦ Generate questions</button>
+              </form>
+              <div class="tool-status" id="generation-status" role="status" aria-live="polite"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="card preview-panel hidden" id="preview-panel" aria-labelledby="preview-title">
+          <div class="preview-header">
+            <div><div class="eyebrow">REVIEW BEFORE PUBLISHING</div><h2 id="preview-title">Question preview</h2><p id="preview-summary"></p></div>
+            <button class="text-button" id="dismiss-preview" type="button">Discard preview ×</button>
+          </div>
+          <div class="preview-errors hidden" id="preview-errors"></div>
+          <div class="replace-controls">
+            <label class="radio-label"><input type="radio" name="save-mode" value="add" checked> Add to question bank</label>
+            <label class="radio-label"><input type="radio" name="save-mode" value="replace"> Replace one domain</label>
+            <select id="replace-domain" class="hidden" aria-label="Domain to replace"></select>
+          </div>
+          <div class="preview-table-wrap">
+            <table class="preview-table">
+              <thead><tr><th>Domain</th><th>Type</th><th>Question and options</th><th>Correct answer</th><th>Difficulty</th><th></th></tr></thead>
+              <tbody id="preview-rows"></tbody>
+            </table>
+          </div>
+          <div class="preview-actions">
+            <span id="preview-valid-count"></span>
+            <button class="button button-primary" id="save-preview-button" type="button">Save approved questions</button>
+          </div>
+        </section>
+
+        <section class="admin-section" aria-labelledby="manage-heading">
+          <div class="admin-section-heading">
+            <div><div class="eyebrow">SEARCH AND CURATE</div><h2 id="manage-heading">Question management</h2></div>
+            <button class="button button-secondary" id="manage-domains-toggle" type="button">Manage domains</button>
+          </div>
+          <div class="card domain-manager hidden" id="domain-manager">
+            <form id="domain-form" class="domain-add-form">
+              <div><label for="new-domain-name">Add a quiz domain</label><input id="new-domain-name" maxlength="80" placeholder="e.g. Networking" required></div>
+              <button class="button button-primary" type="submit">Add domain</button>
+            </form>
+            <div class="domain-list" id="domain-list"></div>
+          </div>
+          <div class="card question-manager">
+            <div class="filter-row">
+              <input id="filter-search" type="search" placeholder="Search question text…" aria-label="Search question text">
+              <select id="filter-domain" aria-label="Filter by domain"><option value="">All domains</option></select>
+              <select id="filter-section" aria-label="Filter by section"><option value="">All sections</option><option value="A">Section A · MCQ</option><option value="B">Section B · True/False</option></select>
+              <select id="filter-type" aria-label="Filter by question type"><option value="">All types</option><option value="mcq">MCQ</option><option value="true_false">True/False</option></select>
+              <select id="filter-difficulty" aria-label="Filter by difficulty"><option value="">All levels</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select>
+            </div>
+            <div class="question-table-wrap">
+              <table class="question-table">
+                <thead><tr><th>Question</th><th>Domain</th><th>Section</th><th>Difficulty</th><th>Actions</th></tr></thead>
+                <tbody id="question-rows"></tbody>
+              </table>
+            </div>
+            <p class="empty-state hidden" id="question-empty">No questions match those filters.</p>
+          </div>
+        </section>
+
+        <section class="admin-section" aria-labelledby="uploads-heading">
+          <div class="admin-section-heading"><div><div class="eyebrow">RECENT ACTIVITY</div><h2 id="uploads-heading">Recently updated banks</h2></div></div>
+          <div class="card recent-uploads" id="recent-uploads"></div>
+        </section>
+      </section>
+    </main>
+    <footer class="site-footer">Quizza content administration <span aria-hidden="true">✦</span> Keep learning</footer>
+  </div>
+
+  <dialog class="question-dialog" id="question-dialog">
+    <form id="question-form">
+      <div class="dialog-header"><div><div class="eyebrow">QUESTION EDITOR</div><h2 id="question-dialog-title">Add a question</h2></div><button class="icon-button" id="close-question-dialog" type="button" aria-label="Close">×</button></div>
+      <input id="edit-question-id" type="hidden">
+      <label for="edit-domain">Domain</label><select id="edit-domain" required></select>
+      <label for="edit-type">Question type</label><select id="edit-type"><option value="mcq">Multiple choice</option><option value="true_false">True / False</option></select>
+      <label for="edit-question">Question text</label><textarea id="edit-question" rows="3" maxlength="2000" required></textarea>
+      <div id="edit-options" class="editor-options"></div>
+      <label for="edit-answer">Correct answer</label><select id="edit-answer" required></select>
+      <label for="edit-explanation">Explanation <span class="optional-label">Optional</span></label><textarea id="edit-explanation" rows="2" maxlength="4000"></textarea>
+      <label for="edit-difficulty">Difficulty</label><select id="edit-difficulty"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select>
+      <p class="admin-message" id="question-form-message" role="alert"></p>
+      <div class="dialog-actions"><button class="button button-secondary" id="cancel-question-dialog" type="button">Cancel</button><button class="button button-primary" type="submit">Save question</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
